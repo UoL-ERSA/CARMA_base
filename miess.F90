@@ -116,13 +116,13 @@ SUBROUTINE miess(carma,RO,RFR,RFI,THETD,JX,QEXT,QSCAT,QBS,CTBRQS,R,RE2,TMAG2,WVN
     return
   endif
       
-  RF =  CMPLX( RFR,  -RFI, kind=f )
-  RCR =  CMPLX( RE2, -TMAG2, kind=f )
+  RF =  CMPLX( RFR,  -RFI, kind=f ) ! Complex refractive index of the shell
+  RCR =  CMPLX( RE2, -TMAG2, kind=f ) ! Complex refractive index of the core
   X  =  RO * WVNO
-  K1 =  RCR * WVNO
-  K2 =  RF * WVNO
-  K3 =  CMPLX( WVNO, 0.0_f, kind=f )
-  Z(1) =  K2 * RO
+  K1 =  RCR * WVNO ! Wavenumber of core
+  K2 =  RF * WVNO ! Wavenumber of shell
+  K3 =  CMPLX( WVNO, 0.0_f, kind=f ) ! Wavenumber (2pi/wavelength) - input variable
+  Z(1) =  K2 * RO ! Size parameter 
   Z(2) =  K3 * RO
   Z(3) =  K1 * R
   Z(4) =  K2 * R
