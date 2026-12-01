@@ -80,13 +80,15 @@ contains
     ! Define formats
   1 format(/,'Non-spherical particles specified for group ',i3, ' (ishape=',i3,') but spheres assumed in wetr.f.'/)
 
-    ! If humidty affects the particle, then determine the equilbirium
-    ! radius and density based upon the relative humidity.
 
+    !rdry_mid is calculating radius considering composition of particle (from rhopdry)
+    !rdry is scaled depending on if r is r_up, r_low or r
 
     rdry_mid = ((3._f * rmass(ibin,igroup)) / (4._f * pi * rhopdry))**(1._f/3._f)
     rdry = rdry_init/r(ibin,igroup) * rdry_mid
 
+    ! If humidty affects the particle, then determine the equilbirium
+    ! radius and density based upon the relative humidity.
     if (irhswell(igroup) == I_NO_SWELLING) then
 
       ! No swelling, just use the dry values.
